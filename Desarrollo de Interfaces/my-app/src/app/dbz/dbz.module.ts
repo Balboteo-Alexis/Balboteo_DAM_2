@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 
 import { MainPage } from './pages/main.page';
 import { dbzLista } from './components/lista/lista';
+import { AddPersonaje } from './components/addPersonaje/addPersonaje';
 
 @NgModule({
   declarations: [
     MainPage,
-    dbzLista
+    dbzLista,
+    AddPersonaje
   ],
   imports: [
     CommonModule,

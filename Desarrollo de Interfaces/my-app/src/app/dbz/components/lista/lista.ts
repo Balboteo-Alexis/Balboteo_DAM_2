@@ -17,6 +17,25 @@ export class dbzLista {
 
   ];
 
+  public borrarPersonaje(): void {
+
+    this.listaPersonajes
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

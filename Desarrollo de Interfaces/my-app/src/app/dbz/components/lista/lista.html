@@ -1,25 +1,26 @@
 <ul class="list-group">
   @for (
-    personaje of listaPersonajes;
-    track $index;
-    let i = $index;
-    let esPar = $even;
-    let esImpar = $odd;
-    let esUltimo = $last;
-    let esPrimero = $first
+  personaje of listaPersonajes;
+  track $index;
+  let i = $index;
+  let esPar = $even;
+  let esImpar = $odd;
+  let esUltimo = $last;
+  let esPrimero = $first
   ) {
-    <li
-      class="list-group-item"
-      [ngClass]="{
+  <li class="list-group-item d-flex justify-content-between align-items-center" [ngClass]="{
         'list-group-item-primary': esPrimero,
         'list-group-item-secondary': esImpar,
         'list-group-item-danger': esUltimo,
-      }"
-    >
+      }">
+    <div>
       <span>{{ personaje.nombre }} - </span>
       <strong>Fuerza: </strong>
       <span>{{ personaje.fuerza }}</span>
-      <span> Índice: {{ i }} - Es par: {{ esPar }} - Es el último: {{ esUltimo }}</span>
-    </li>
+    </div>
+
+
+    <button class="btn btn-danger" (click)="borrarPersonaje()">X</button>
+  </li>
   }
 </ul>

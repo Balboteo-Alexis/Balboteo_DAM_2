@@ -21,6 +21,20 @@ export class MainPage {
     { nombre: "Pikolo", fuerza: 9000 },
   ];
 
+  public onNewPersonaje(personaje: Personaje) : void {
+    // this.personajes.push(personaje)
+    this.personajes = [...this.personajes,personaje];
+
+    console.log(this.personajes);
+
+  }
+
+  public deletePersonaje():void{
+
+
+
+  }
+
 
 
 }
