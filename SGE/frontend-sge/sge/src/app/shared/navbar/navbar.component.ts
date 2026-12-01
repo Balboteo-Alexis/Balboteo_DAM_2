@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 export class NavbarComponent implements OnInit {
   menu: any;
   username: string;
+  nombre_publico: string;
   grupo: string;
   vista: string;
   href: string;
@@ -21,7 +22,8 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.username = localStorage.getItem('nombre_publico');
+    this.username = localStorage.getItem('username');
+    this.nombre_publico = localStorage.getItem('nombre_publico');
     this.grupo = localStorage.getItem('ultimoGrupo');
     this.vista = localStorage.getItem('ultimaOpcion');
   }
