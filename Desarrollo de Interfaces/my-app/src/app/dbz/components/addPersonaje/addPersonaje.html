@@ -4,10 +4,10 @@
   <input type="text" [(ngModel)]="personaje.nombre" name="nombre"
          class="form-control mb-2" placeholder="Nombre">
 
-  <input type="text" [(ngModel)]="personaje.fuerza" name="fuerza"
+  <input type="number" [(ngModel)]="personaje.fuerza" name="fuerza"
          class="form-control mb-2" placeholder="Fuerza">
 
-  <button type="submit" (click)="addPersonaje()" class="btn btn-primary">Añadir</button>
+  <button type="submit" class="btn btn-primary">Añadir</button>
 
 <pre>{{personaje | json }}</pre>
 

@@ -1,13 +1,13 @@
 
-import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Personaje } from '../../interfaces/personaje';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'dbz-lista',
   standalone: false,
-  styleUrl: './lista.css',
-  templateUrl: './lista.html',
+  styleUrl: 'lista.css',
+  templateUrl: 'lista.html',
 })
 export class dbzLista {
 
@@ -17,21 +17,12 @@ export class dbzLista {
 
   ];
 
-  public borrarPersonaje(): void {
+  @Output()
+  public onDeletePersonaje = new EventEmitter<number>();
 
-    this.listaPersonajes
-
-
-
-
+  public borrarPersonaje(indice: number): void {
+    this.onDeletePersonaje.emit(indice);
   }
-
-
-
-
-
-
-
 
 
 
