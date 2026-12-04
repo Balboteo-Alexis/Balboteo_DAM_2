@@ -7,21 +7,21 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   selector: 'dbz-lista',
   standalone: false,
   styleUrl: 'lista.css',
-  templateUrl: 'lista.html',
+  templateUrl: 'lista.html'
 })
 export class dbzLista {
 
   @Input('miLista')
   public listaPersonajes: Personaje[] = [
-    { nombre: "Ninguno", fuerza: 0 }
+    { id: "Por definir", nombre: "Ninguno", fuerza: 0 }
 
   ];
 
   @Output()
-  public onDeletePersonaje = new EventEmitter<number>();
+  public onDeletePersonaje = new EventEmitter<string>();
 
-  public borrarPersonaje(indice: number): void {
-    this.onDeletePersonaje.emit(indice);
+  public borrarPersonaje(id:string): void {
+    this.onDeletePersonaje.emit(id);
   }
 
 

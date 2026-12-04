@@ -5,13 +5,13 @@
 
   <div class="row">
     <div class="col">
-      <dbz-lista [miLista]="personajes" (onDeletePersonaje)="deletePersonaje($event)"></dbz-lista>
+      <dbz-lista [miLista]="dbzService.personajes" (onDeletePersonaje)="dbzService.deletePersonaje($event)"></dbz-lista>
     </div>
 
 
     <hr>
     <div class="col">
-      <addPersonaje (onNewPersonaje)="onNewPersonaje($event)"></addPersonaje>
+      <addPersonaje (onNewPersonaje)="dbzService.onNewPersonaje($event)"></addPersonaje>
     </div>
   </div>
 
