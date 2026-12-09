@@ -1,9 +1,11 @@
 <h1>Gestor de torneos</h1>
 
 <app-resumen [torneos]="torneos"></app-resumen>
-
+<p>------------------------------------</p>
 <app-listado
   [listaRecibida]="torneos"
-  (eliminarTorneo)="recibirId($event)">
+  (eliminarTorneo)="recibirId($event)"
+  (annadirPlaza)="sumarPlaza($event)">
 </app-listado>
+<p>------------------------------------</p>
 <app-formulario (torneoCreado)="recibirTorneo($event)"></app-formulario>

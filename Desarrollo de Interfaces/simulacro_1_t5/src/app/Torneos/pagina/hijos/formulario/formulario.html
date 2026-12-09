@@ -8,7 +8,15 @@
     <input type="number" name="plazas" [(ngModel)]="plazas">
   </label>
   <button type="submit">Añadir torneo</button>
+  
 </form>
+<div (ngSubmit) = "recuperar_ultimo_eliminado()">
+
+  <button type="submit">Recuperar al último eliminado</button>
+
+</div>
+
+
 @if (aviso) {
   <p>{{ aviso }}</p>
 }

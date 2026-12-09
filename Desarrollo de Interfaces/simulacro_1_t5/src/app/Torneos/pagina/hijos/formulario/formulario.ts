@@ -37,6 +37,9 @@ export class Formulario {
 
   }
 
+  @Output() recuperarEliminado  = new EventEmitter<void>();
+
+
 
 
 }

@@ -5,6 +5,9 @@
 
     <p [ngClass]="{ 'destacado': torneo.plazas > 12 }">{{ $index + 1}}. {{torneo.nombre}} - {{torneo.plazas}} plazas</p>
     <button type="button" (click)="eliminarTorneo.emit(torneo.id)">Eliminar</button>
+    <button type="button" (click)="annadirPlaza.emit(torneo.id)">Añadir plaza</button>
+    
+
 
 }@empty {
   <p>No hay torneos inscritos</p>

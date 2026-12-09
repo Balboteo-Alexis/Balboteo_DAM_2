@@ -13,6 +13,10 @@ export class Listado {
 
 
   @Output() eliminarTorneo = new EventEmitter<string>();
+
+  @Output() annadirPlaza = new EventEmitter<string>();
+
+  
   
 
 }

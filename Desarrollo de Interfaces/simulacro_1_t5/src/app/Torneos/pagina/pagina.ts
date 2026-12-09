@@ -26,6 +26,10 @@ export class Pagina {
     this.torneosService.eliminarTorneo(id);
 
   }
+  
+  sumarPlaza(id: string): void {
+  this.torneosService.annadirPlaza(id);
+  }
 
 
 }

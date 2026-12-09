@@ -1,3 +1,7 @@
 <h1>Resumen de inscripción</h1>
 
 <p>{{torneos.length}} torneos - {{total_plazas}} plazas en total</p>
+
+@if (torneo_mas_plazas) {
+  <p>Torneo con más plazas: {{ torneo_mas_plazas.nombre }} ({{ torneo_mas_plazas.plazas }} plazas)</p>
+}
