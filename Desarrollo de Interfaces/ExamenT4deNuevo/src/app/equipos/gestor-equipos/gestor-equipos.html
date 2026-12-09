@@ -1,0 +1,51 @@
+
+<h2>Gestor de equipos</h2>
+
+@if (lista.length == 0){
+
+    <p>No quedan equipos</p>
+    <p>Posición: {{indice}} / {{lista.length }} </p>
+
+}@else{
+
+    <p>Código: {{ lista[indice].codigo }}</p>
+    <p>Nombre: {{ lista[indice].nombre }}</p>
+    <p>Aula: {{ lista[indice].aula }}</p>
+    <p>Accesorios: {{ lista[indice].accesorios.join(', ') }}</p>
+    <p>Posición: {{indice+1}} / {{lista.length }} </p>
+
+
+    <button (click) = "retirar()">Retirar</button>
+
+}
+
+
+@if(indice > 0 ){
+    <button (click) = "equipo_anterior()">Anterior</button>
+}
+@if(indice+1 < lista.length){
+    <button (click) = "equipo_siguiente()">Siguiente</button>
+}
+
+
+
+<h2>Pila de eliminados</h2>
+<p>--------------------</p>
+
+@for (equipo of pila; track equipo.codigo){
+
+    <p>Código: {{ equipo.codigo }}</p>
+    <p>Nombre: {{ equipo.nombre }}</p>
+    
+
+    <p>--------------------</p>
+
+}
+
+
+@if(pila.length != 0){
+    <button (click) = "recuperar()">Recuperar</button>
+}
+
+
+

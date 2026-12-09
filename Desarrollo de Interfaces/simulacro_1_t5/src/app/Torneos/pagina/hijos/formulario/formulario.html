@@ -1,0 +1,15 @@
+<form (ngSubmit)="anadirTorneo()">
+  <label>
+    Nombre del torneo
+    <input type="text" name="nombre" [(ngModel)]="nombre">
+  </label>
+  <label>
+    Plazas del torneo
+    <input type="number" name="plazas" [(ngModel)]="plazas">
+  </label>
+  <button type="submit">Añadir torneo</button>
+</form>
+@if (aviso) {
+  <p>{{ aviso }}</p>
+}
+<p>Estás escribiendo: {{ nombre }}  -  {{plazas}}</p>
