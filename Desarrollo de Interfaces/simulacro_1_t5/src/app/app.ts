@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { TorneosModule } from './Torneos/torneos-module';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [TorneosModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('prueba99999');
+  protected readonly title = signal('simulacro_1_t5');
 }

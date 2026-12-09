@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "prueba99999": {
+    "ExamenT4deNuevo": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "prueba99999:build:production"
+              "buildTarget": "ExamenT4deNuevo:build:production"
             },
             "development": {
-              "buildTarget": "prueba99999:build:development"
+              "buildTarget": "ExamenT4deNuevo:build:development"
             }
           },
           "defaultConfiguration": "development"
