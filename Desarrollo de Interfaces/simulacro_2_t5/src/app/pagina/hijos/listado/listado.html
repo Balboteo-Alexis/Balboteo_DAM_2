@@ -1,0 +1,28 @@
+<h3>Lista del material</h3>
+
+
+
+@for (material of listaMaterial; track material.id){
+
+    <p>{{material.nombre}}  --  {{material.unidades_disponibles}}</p>
+
+    <button type="button" (click) = "devolver(material.id)">Devolver</button>
+    <button type="button" (click) = "eliminar(material.id)">eliminar material</button>
+    
+
+}@empty{
+
+    <p>no hay material registrado</p>
+}
+
+
+<h3>Materiales eliminados</h3>
+
+@for (material of pila_eliminados; track material.id) {
+  <p>{{ material.nombre }} — {{ material.unidades_disponibles }} unidades</p>
+  
+} @empty {
+  <p>No hay materiales eliminados</p>
+}
+
+<button type="button" (click) = "recuperarEliminado.emit()">RECUPERAR AL ELIMINADO</button>

@@ -1,4 +1,4 @@
-import { Component,Output,EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 
 @Component({
@@ -16,8 +16,8 @@ export class Formulario {
 
   anadirTorneo(): void {
 
-    if (this.nombre.trim() === '') {
-      this.aviso = 'Escribe el nombre del torneo.';
+    if (this.nombre.trim() === '' || this.nombre.trim().length < 3) {
+      this.aviso = 'Escribe el nombre del torneo(minimo 3 caracteres).';
       return;
     } 
     
@@ -37,7 +37,8 @@ export class Formulario {
 
   }
 
-  @Output() recuperarEliminado  = new EventEmitter<void>();
+  @Input() puedeRecuperar = false;
+  @Output() recuperarEliminado = new EventEmitter<void>();
 
 
 

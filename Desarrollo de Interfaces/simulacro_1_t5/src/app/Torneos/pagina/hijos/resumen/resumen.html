@@ -5,3 +5,19 @@
 @if (torneo_mas_plazas) {
   <p>Torneo con más plazas: {{ torneo_mas_plazas.nombre }} ({{ torneo_mas_plazas.plazas }} plazas)</p>
 }
+
+
+<h3>Torneos que tienen entre 1 y 9 plazas:</h3>
+
+  @for (torneo of torneos ; track torneo.id){
+    
+    @if (torneo.plazas > 0 && torneo.plazas < 10){
+
+      <p>{{torneo.nombre}} -- {{torneo.plazas}} plazas</p>
+
+    }
+
+  }
+  
+  
+

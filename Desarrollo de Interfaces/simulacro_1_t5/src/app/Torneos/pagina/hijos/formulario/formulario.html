@@ -1,6 +1,6 @@
 <form (ngSubmit)="anadirTorneo()">
   <label>
-    Nombre del torneo
+    Nombre del torneo(El nombre debe tener al menos 3 caracteres)
     <input type="text" name="nombre" [(ngModel)]="nombre">
   </label>
   <label>
@@ -10,14 +10,13 @@
   <button type="submit">Añadir torneo</button>
   
 </form>
-<div (ngSubmit) = "recuperar_ultimo_eliminado()">
-
-  <button type="submit">Recuperar al último eliminado</button>
-
-</div>
+@if (puedeRecuperar) {
+  <button type="button" (click)="recuperarEliminado.emit()">
+    Recuperar último torneo eliminado
+  </button>
+}
 
 
 @if (aviso) {
   <p>{{ aviso }}</p>
 }
-<p>Estás escribiendo: {{ nombre }}  -  {{plazas}}</p>

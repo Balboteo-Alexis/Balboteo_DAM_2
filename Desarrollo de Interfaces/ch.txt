@@ -1,0 +1,157 @@
+CHULETA RÁPIDA · ANGULAR Y TYPESCRIPT
+
+1. MÓDULO Y SERVICIO
+
+// gestor-material-module.ts
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+  declarations: [Pagina, Listado, Formulario, Resumen],
+  imports: [CommonModule, FormsModule],
+  exports: [Pagina]
+})
+export class GestorMaterialModule {}
+
+// app.ts, dentro de @Component
+imports: [GestorMaterialModule]
+
+// app.html
+<app-pagina></app-pagina>
+
+// materiales.service.ts
+import { Injectable } from '@angular/core';
+
+@Injectable({ providedIn: 'root' })
+export class MaterialesService {
+  materiales: Material[] = [];
+}
+
+// pagina.ts, dentro de la clase
+constructor(private servicio: MaterialesService) {}
+
+get materiales(): Material[] {
+  return this.servicio.materiales;
+}
+
+2. ARRAYS Y PILA
+
+// Quitar por ID, en una línea
+this.materiales = this.materiales.filter(m => m.id !== id);
+
+// Añadir un objeto o actualizar la referencia del array
+this.materiales = [...this.materiales, nuevo];
+this.materiales = [...this.materiales];
+
+// En el servicio
+eliminados: Material[] = [];
+
+eliminar(id: string): void {
+  const material = this.materiales.find(m => m.id === id);
+  if (material === undefined) return;
+
+  this.eliminados.push(material);
+  this.materiales = this.materiales.filter(m => m.id !== id);
+}
+
+recuperar(): void {
+  const ultimo = this.eliminados.pop();
+  if (ultimo === undefined) return;
+
+  this.materiales = [...this.materiales, ultimo];
+}
+
+// ID nuevo (si el proyecto ya tiene instalado uuid)
+import { v4 as generarId } from 'uuid';
+// En el objeto: id: generarId()
+
+3. INPUT Y OUTPUT
+
+// listado.ts
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+
+// Dentro de Listado
+@Input() lista: Material[] = [];
+@Output() eliminar = new EventEmitter<string>();
+@Output() recuperar = new EventEmitter<void>();
+
+// listado.html
+@for (material of lista; track material.id) {
+  <p>{{ material.nombre }}</p>
+  <button type="button" (click)="eliminar.emit(material.id)">Eliminar</button>
+} @empty {
+  <p>No hay materiales</p>
+}
+
+<button type="button" (click)="recuperar.emit()">Recuperar</button>
+
+// pagina.html
+<app-listado
+  [lista]="materiales"
+  (eliminar)="eliminarMaterial($event)"
+  (recuperar)="recuperarUltimo()">
+</app-listado>
+
+// pagina.ts
+eliminarMaterial(id: string): void {
+  this.servicio.eliminar(id);
+}
+
+recuperarUltimo(): void {
+  this.servicio.recuperar();
+}
+
+4. FORMULARIO Y AVISO
+
+// formulario.html
+<form (ngSubmit)="anadir()">
+  <input type="text" name="nombre" [(ngModel)]="nombre">
+  <input type="number" name="unidades" [(ngModel)]="unidades">
+  <button type="submit">Añadir</button>
+</form>
+
+@if (aviso) {
+  <p>{{ aviso }}</p>
+}
+
+// formulario.ts
+nombre = '';
+unidades: number | null = 0;
+aviso = '';
+@Output() materialCreado = new EventEmitter<{ nombre: string; unidades: number }>();
+
+anadir(): void {
+  const nombre = this.nombre.trim();
+  const unidades = this.unidades;
+
+  if (nombre.length < 3) {
+    this.aviso = 'Mínimo 3 caracteres';
+    return;
+  }
+
+  if (unidades === null || !Number.isInteger(unidades) || unidades < 0) {
+    this.aviso = 'Escribe un número entero mayor o igual que cero';
+    return;
+  }
+
+  this.aviso = '';
+  this.materialCreado.emit({ nombre, unidades });
+  this.nombre = '';
+  this.unidades = 0;
+}
+
+5. GETTER Y SETTER
+
+// resumen.ts
+private tituloGuardado = 'Resumen de material';
+
+@Input()
+set titulo(valor: string) {
+  this.tituloGuardado = valor.trim() || 'Resumen de material';
+}
+
+get titulo(): string {
+  return this.tituloGuardado;
+}
+
+// resumen.html (getter sin paréntesis)
+<h3>{{ titulo }}</h3>

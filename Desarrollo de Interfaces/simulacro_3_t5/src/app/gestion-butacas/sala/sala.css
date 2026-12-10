@@ -1,0 +1,30 @@
+.fila {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+button {
+  width: 3.25rem;
+  min-height: 2.75rem;
+  border: 1px solid #576575;
+  border-radius: 0.35rem;
+  background: #edf0f3;
+  color: #162433;
+  cursor: pointer;
+}
+
+.seleccionada {
+  background: #174e97;
+  color: white;
+}
+
+.ocupada {
+  background: #912f3d;
+  color: white;
+  cursor: default;
+}
+
+.leyenda {
+  font-size: 0.9rem;
+}

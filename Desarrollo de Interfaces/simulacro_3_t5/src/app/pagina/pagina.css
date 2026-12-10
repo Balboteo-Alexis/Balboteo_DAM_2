@@ -1,0 +1,18 @@
+main {
+  max-width: 34rem;
+  margin:  auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+  color: #162433;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.acciones button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+}

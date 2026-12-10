@@ -1,0 +1,21 @@
+<form (ngSubmit) = "annadirMaterial()"  >
+
+    <label>
+        <p>Nombre del material (minimo 3 caracteres)</p>
+        <input type="text" name = "nombre" [(ngModel)] = "nombre">
+
+    </label>
+    <label>
+        <p>unidades disponibles:</p>
+        <input type="number" name = "unidades_disponibles"[(ngModel)] = "unidades_disponibles">
+    </label>
+
+    <button type="submit" >Añadir material</button>
+
+    @if(aviso){
+        <p>{{aviso}}</p>
+    }
+
+
+</form>
+

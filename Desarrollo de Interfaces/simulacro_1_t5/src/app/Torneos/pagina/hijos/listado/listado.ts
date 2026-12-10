@@ -16,7 +16,11 @@ export class Listado {
 
   @Output() annadirPlaza = new EventEmitter<string>();
 
+  @Output() quitarPlaza = new EventEmitter<string>();
   
+  @Output() duplicarTorneo  =new EventEmitter<string>();
+
+  @Output() unaPlazaTodos = new EventEmitter<void>();
   
 
 }

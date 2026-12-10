@@ -41,9 +41,6 @@ export class Resumen {
       }
       
     }
-
-
-
     return resultado;
 
   }

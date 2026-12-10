@@ -1,0 +1,23 @@
+<main>
+  <h1>Reserva de butacas</h1>
+  <app-sala [filas]="filas" (butacaPulsada)="cambiarSeleccion($event)"></app-sala>
+
+  <p>Seleccionadas: {{ seleccionadas.length }} · Total: {{ total }} €</p>
+
+  @if (aviso) {
+    <p role="alert">{{ aviso }}</p>
+  }
+
+  <div class="acciones">
+    @if (seleccionadas.length > 0) {
+      <button type="button" (click)="confirmarReserva()">Confirmar reserva</button>
+      <button type="button" (click)="cancelarSeleccion()">Cancelar selección</button>
+    }
+
+    @if (reservas.length > 0) {
+      <button type="button" (click)="deshacerReserva()">Deshacer última reserva</button>
+    }
+  </div>
+
+  <p role="status">{{ mensaje }}</p>
+</main>

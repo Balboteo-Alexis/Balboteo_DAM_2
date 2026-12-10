@@ -27,8 +27,13 @@ export class TorneosService {
 
 
     eliminarTorneo(id: string): void {
+        const torneoEliminado = this.torneos.find(torneo => torneo.id === id);
+        if (!torneoEliminado) {
+            return;
+        }
+
+        this.pila_eliminados.push(torneoEliminado);
         this.torneos = this.torneos.filter(torneo => torneo.id !== id);
-        this.pila_eliminados.push(this.torneos.filter(torneo => torneo.id === id)[0]);
     }
 
     annadirPlaza(id:string): void{
@@ -40,22 +45,53 @@ export class TorneosService {
             }
             
         }
-    
+        this.torneos = [...this.torneos];
 
     }
 
-    recuperar_ultimo_eliminado(): void{
-
-        let torneo : Torneo | undefined = this.pila_eliminados.pop();
-        if (torneo){
-            this.torneos = [...this.torneos , torneo];
-        }else{
-            console.log('No se puede recuperar, porque la lista está vacía')
+    recuperar_ultimo_eliminado(): void {
+        const torneo = this.pila_eliminados.pop();
+        if (torneo) {
+            this.torneos = [...this.torneos, torneo];
         }
-        
+    }
+
+    quitarPlaza(id:string): void{
+
+        for (let index = 0; index < this.torneos.length; index++) {
+            
+            if (this.torneos[index].id === id) {
+                this.torneos[index].plazas --;
+            }
+            
+        }
+        this.torneos = [...this.torneos];
+    }
+
+
+    duplicarTorneo(id: string){
+
+        for (let index = 0; index < this.torneos.length; index++) {
+            if (this.torneos[index].id === id) {
+                
+                this.anadirTorneo(this.torneos[index].nombre + " (copia)",this.torneos[index].plazas)
+                return;
+            }
+            
+        }
 
     }
-    
+
+    unaPlazaTodos(){
+
+        for (let index = 0; index < this.torneos.length; index++) {
+
+            this.torneos[index].plazas ++;
+
+        }
+
+        this.torneos = [...this.torneos];
+    }
 
 
 }

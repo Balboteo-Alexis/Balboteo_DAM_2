@@ -1,0 +1,14 @@
+<h1>Prestamo de material deportivo</h1>
+<app-formulario (materialCreado)="recibir_material_nuevo($event)"></app-formulario>
+<app-listado
+
+[listaMaterial] = "materiales" 
+(devolverMaterial) = "devolucion_material($event)"
+(eliminarMaterial) = "eliminar($event)"
+[pila_eliminados] = "pilaEliminados"
+(recuperarEliminado) = "re_eliminado()"
+></app-listado>
+<app-resumen
+  [lista] = "materiales"
+  [tituloResumennn]="tituloResumen"
+ ></app-resumen>

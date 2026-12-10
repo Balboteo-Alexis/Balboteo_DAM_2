@@ -5,7 +5,15 @@
 <app-listado
   [listaRecibida]="torneos"
   (eliminarTorneo)="recibirId($event)"
-  (annadirPlaza)="sumarPlaza($event)">
+  (annadirPlaza)="sumarPlaza($event)"
+  (quitarPlaza)="eliminarPlaza($event)"
+  (duplicarTorneo) = "duplicarTor($event)"
+  (unaPlazaTodos) = "unaPlaza()">
 </app-listado>
 <p>------------------------------------</p>
-<app-formulario (torneoCreado)="recibirTorneo($event)"></app-formulario>
+<app-formulario
+  [puedeRecuperar]="hayTorneosEliminados"
+  (torneoCreado)="recibirTorneo($event)"
+  (recuperarEliminado)="recuperarTorneo()"
+  >
+</app-formulario>

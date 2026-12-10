@@ -1,0 +1,15 @@
+<h2>Plano de la sala</h2>
+
+@for (fila of filas; track $index) {
+  <div class="fila">
+    @for (butaca of fila; track butaca.id) {
+      <button
+        type="button"
+        (click)="butacaPulsada.emit(butaca.id)">
+        {{ butaca.id }}
+      </button>
+    }
+  </div>
+}
+
+<p class="leyenda">Gris: libre · Azul: seleccionada · Rojo: ocupada</p>

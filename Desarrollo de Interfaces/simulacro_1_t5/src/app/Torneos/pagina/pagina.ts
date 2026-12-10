@@ -27,8 +27,30 @@ export class Pagina {
 
   }
   
+  get hayTorneosEliminados(): boolean {
+    return this.torneosService.pila_eliminados.length > 0;
+  }
+
+  recuperarTorneo(): void {
+    this.torneosService.recuperar_ultimo_eliminado();
+  }
+
   sumarPlaza(id: string): void {
   this.torneosService.annadirPlaza(id);
+  }
+
+  eliminarPlaza(id:string): void{
+    this.torneosService.quitarPlaza(id);
+  }
+
+  duplicarTor(id:string){
+
+    this.torneosService.duplicarTorneo(id);
+
+  }
+
+  unaPlaza(){
+    this.torneosService.unaPlazaTodos();
   }
 
 
