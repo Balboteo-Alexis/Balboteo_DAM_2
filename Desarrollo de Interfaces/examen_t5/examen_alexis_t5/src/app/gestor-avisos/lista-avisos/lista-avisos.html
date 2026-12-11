@@ -1,0 +1,10 @@
+<h1>LISTA DE AVISOS</h1>
+
+@for ( aviso of lista_avisos ; track aviso.id){
+    <li>
+        <p>{{aviso.asunto}}  --- Prioridad: {{aviso.prioridad}}</p>
+        <button type="button" (click) = "retirar(aviso.id)">Retirar aviso</button>
+    </li>
+    
+
+}

@@ -1,0 +1,13 @@
+FORMULARIO 
+<form (ngSubmit)="anadir()">
+    Asunto:
+  <input type="text" name="nombre" [(ngModel)]="asunto">
+  Prioridad:
+  <input type="number" name="unidades" [(ngModel)]="prioridad">
+  <button type="submit">Añadir aviso</button>
+</form>
+
+@if (avisoConsola) {
+  <p>{{ avisoConsola }}</p>
+}
+
