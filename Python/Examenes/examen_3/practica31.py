@@ -12,7 +12,8 @@ def convertir_acciones(compannia: str, acciones: int, cambio: str):
     elif cambio == "EURO":
         acciones *= 1
     else:
-        acciones *= 0
+        raise ValueError("El contenido debe ser igual o superior a 0")
+                
         
     
     if compannia == "NVDA":
@@ -21,6 +22,8 @@ def convertir_acciones(compannia: str, acciones: int, cambio: str):
         total = acciones * 24.16
     elif compannia == "BMW":
         total = acciones * 58.12
+    else:
+        raise ValueError("El contenido debe ser igual o superior a 0")
         
 
     return round(total, 2)
